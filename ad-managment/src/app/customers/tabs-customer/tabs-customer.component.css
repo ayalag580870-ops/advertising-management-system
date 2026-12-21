@@ -1,0 +1,30 @@
+.mat-tab-group {
+    margin-bottom: 48px;
+  }
+  table {
+    width: 100%;
+    padding: 20px;
+  }
+  
+.tab-detiles {
+    width: 100%;
+    border-collapse: collapse; /* מבטלת את הרווח בין גבולות התאים */
+  }
+  
+  .tab-detiles th, .customer-detiles td {
+    padding: 15px; /* מגדיר רווח בתוך התאים */
+    text-align: center;
+  }
+  
+  .tab-detiles th {
+    background-color: white; /* רקע לכותרות */
+  }
+  
+  .tab-detiles td {
+    padding-left: 50px; /* רווח בין העמודות */
+  }
+  /* הדגשה חזקה יותר */
+  strong {
+    font-weight: bold; /* מחזק את ההדגשה */
+    color: rgb(232, 149, 32); /* משנה את הצבע להדגשה חזקה יותר */
+  }

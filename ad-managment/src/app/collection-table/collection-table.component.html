@@ -1,0 +1,53 @@
+<!-- <div>   
+<payment-dialog (dataChange)="setData($event)"></payment-dialog> -->
+<table mat-table
+       [dataSource]="dataSource" multiTemplateDataRows
+       class="mat-elevation-z8">
+  <ng-container matColumnDef="{{column}}" *ngFor="let column of columnsToDisplay">
+    <th mat-header-cell *matHeaderCellDef> {{getFieldLabel(column)}} </th>
+    <td mat-cell *matCellDef="let collectionForCustomer">
+      
+       {{collectionForCustomer[column]}} </td>
+
+       
+  </ng-container>
+  <ng-container matColumnDef="expand">
+    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+    <td mat-cell *matCellDef="let collectionForCustomer">
+      <!-- מה החלק של החץ -->
+      <button mat-icon-button aria-label="expand row" (click)="(expandedCollection = expandedCollection === collectionForCustomer ? null : collectionForCustomer); $event.stopPropagation();">
+        <mat-icon *ngIf="expandedCollection !== collectionForCustomer">keyboard_arrow_down</mat-icon>
+        <mat-icon *ngIf="expandedCollection === collectionForCustomer">keyboard_arrow_up</mat-icon>
+      </button>
+      <button data-text="תשלום"
+      class="addbutton"
+      mat-icon-button
+      aria-label="add payment"
+      (click)="Paying(collectionForCustomer.sum,collectionForCustomer.customerId,collectionForCustomer.creditCardBalance); $event.stopPropagation()">
+      <mat-icon>add</mat-icon>
+    </button>
+    <span class="button-text">תשלום</span>
+    </td>
+  </ng-container>
+
+  <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+  <ng-container matColumnDef="expandedDetail">
+    <td mat-cell *matCellDef="let collectionForCustomer" [attr.colspan]="columnsToDisplayWithExpand.length">
+      <div class="example-collectionForCustomer-detail"
+           [@detailExpand]="collectionForCustomer == expandedCollection ? 'expanded' : 'collapsed'">
+        
+            <inner-collection [customerId]="collectionForCustomer.customerId"> </inner-collection>
+        
+      </div>
+    </td>
+  </ng-container>
+  
+  <tr mat-header-row *matHeaderRowDef="columnsToDisplayWithExpand"></tr>
+  <tr mat-row *matRowDef="let collectionForCustomer; columns: columnsToDisplayWithExpand;"
+      class="example-collectionForCustomer-row"
+      [class.example-expanded-row]="expandedCollection === collectionForCustomer"
+      (click)="expandedCollection = expandedCollection === collectionForCustomer ? null : collectionForCustomer">
+  </tr>
+  <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+</table>
+ <!-- </div> -->

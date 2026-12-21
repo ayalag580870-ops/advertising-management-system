@@ -1,0 +1,77 @@
+# ===== Visual Studio / .NET =====
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+TestResults/
+*.nupkg
+
+# ===== Angular / Node =====
+node_modules/
+dist/
+tmp/
+out-tsc/
+bazel-out/
+.angular/
+.sass-cache/
+coverage/
+connect.lock
+libpeerconnection.log
+testem.log
+typings/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== IDEs and editors =====
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ===== Claude Code (local settings) =====
+.claude/
+CLAUDE.local.md
+
+# ===== Local tool runtime files (machine-specific) =====
+**/.github/modernize/
+
+# ===== Secrets =====
+.env
+.env.*
+secrets.json
+*.pfx
+
+# ===== SQL Server local files and backups =====
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+*.bacpac
+# SSMS default-named query scripts (the original data script was SQLQuery2.sql)
+SQLQuery*.sql
+
+# ===== Logs and temporary files =====
+*.log
+*.tmp
+*.temp
+*.swp
+~$*
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,86 @@
+
+.addNewCustomerButton{
+    display: flex;
+    color: rgb(232, 149, 32);
+    align-items: center;
+    position: relative;
+}
+
+
+.addNewCustomerButton::after {
+  content: attr(data-text); /* הוספת הטקסט מה- data-text */
+  position: absolute;
+  background-color:white;
+  color: rgb(232, 149, 32);
+  font-size: 14px;
+  padding: 4px 4px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none; /* כדי למנוע אינטראקציה עם הטקסט */
+  margin-left: 4px; /* רווח מימין לסימון */
+}
+
+
+.addNewCustomerButton:hover::after {
+  opacity:1; /* מציג את הטקסט בעת הריחוף */
+}
+
+
+table {
+  width: 100%;
+}
+
+tr.example-detail-row {
+  height: 0;
+}
+
+tr.example-element-row:not(.example-expanded-row):hover {
+  background: whitesmoke;
+}
+
+tr.example-element-row:not(.example-expanded-row):active {
+  background: #efefef;
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.example-element-detail {
+  overflow: hidden;
+  display: flex;
+}
+
+.example-element-diagram {
+  min-width: 80px;
+  border: 2px solid black;
+  padding: 8px;
+  font-weight: lighter;
+  margin: 8px 0;
+  height: 104px;
+}
+
+.example-element-symbol {
+  font-weight: bold;
+  font-size: 40px;
+  line-height: normal;
+}
+
+.example-element-description {
+  padding: 16px;
+}
+
+.example-element-description-attribution {
+  opacity: 0.5;
+}
+
+
+
+.mat-header-cell, .mat-cell {
+  width: auto !important; /* מבטל כל רוחב קיים */
+  white-space: nowrap; /* מונע שבירת שורה בתאים */
+}
+
+

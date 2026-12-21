@@ -1,0 +1,15 @@
+<p *ngFor='let con of db_content'>{{con.content}}</p>
+
+<div *ngFor='let Acontent of db_angeged_content'>
+<p>שם החתן :{{Acontent.groomFname}}</p>
+<p>  שם משפחת החתן :{{Acontent.groomLname}}</p>
+<p> שם אב החתן :{{Acontent.parentGroom}}</p>
+<p> ישיבה :{{Acontent.yeshiva}}</p>
+<p> כתובת החתן :{{Acontent.addresGroom}}</p>
+<p> שם הכלה :{{Acontent.brideFname}}</p>
+<p> שם משפחת הכלה :{{Acontent.bridelname}}</p>
+<p> שם אב הכלה :{{Acontent.parentBride}}</p>
+<p> סמינר :{{Acontent.seminar}}</p>
+<p> כתובת הכלה :{{Acontent.addressBride}}</p>
+<p> תאריך הארוסין :{{Acontent.engagedDate}}</p>
+</div>

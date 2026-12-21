@@ -1,0 +1,113 @@
+
+<table mat-table [dataSource]="dataSource" multiTemplateDataRows class="mat-elevation-z8" matSort>
+  <ng-container *ngFor="let column of columnsToDisplay">
+    <ng-container [matColumnDef]="column"  >
+      <!-- השימוש ביכולת להציג את הכותרות בעברית -->
+      <th mat-header-cell *matHeaderCellDef mat-sort-header (click)="stopPropagationForSort($event)">
+        {{ getFieldLabel(column) }}
+
+        <!-- שדה סינון מתחת לכותרת של כל עמודה -->
+        <div class="filter-icon" (click)="stopPropagationForFilter($event)">
+          <i class="material-icons">filter_alt</i>
+           <!-- אייקון סינון -->
+        </div>
+        <input matInput type="text" placeholder="סנן..." 
+               (click)="stopPropagationForFilter($event)"  
+               (input)="applyColumnFilter(column, $event); stopPropagationForFilter($event)">
+      </th>
+      <td mat-cell *matCellDef="let item"> 
+        <ng-container *ngIf="column === 'publicationDate'">
+         {{item.publicationDate | date: 'dd/MM/yyyy'}}
+        </ng-container>
+        <ng-container *ngIf="column === 'price'">
+          <span *ngIf="itemId !== item.publicationDateId">{{ item.editedPrice !== undefined ? item.editedPrice : item.price }}</span>
+          <input *ngIf="itemId === item.publicationDateId" [(ngModel)]="item.editedPrice" />
+        </ng-container>
+        <ng-container *ngIf="column !== 'price'&&column !=='publicationDate'">
+          {{ item[column] !== null ? item[column] : '' }}
+        </ng-container>
+      </td>
+    </ng-container>
+  </ng-container>
+  
+  <ng-container matColumnDef="expand">
+    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+    <td mat-cell *matCellDef="let item" >
+      <div class="expand-icon-container" (click)="toggleRow(item)">
+      <button
+        mat-icon-button
+        aria-label="expand row"
+        (click)="(expandedItem = expandedItem === item ? null : item); $event.stopPropagation()">
+    
+        <mat-icon class="addsign" *ngIf="expandedItem !== item">keyboard_arrow_down</mat-icon>
+        <mat-icon class="addsign" *ngIf="expandedItem === item">keyboard_arrow_up</mat-icon>
+      </button>
+      </div>
+
+      <!-- זה הכפתור שהוספנו -->
+      <button
+        class="update_remove_add_button" data-text="חיוב "
+        mat-icon-button
+        aria-label="add charge"
+        (click)="ChangeStatus(item.publicationDateId);AddCharge(item,item.editedPrice); $event.stopPropagation()">
+        <mat-icon>add</mat-icon>
+        <!-- <span class="button-text">חיוב</span> -->
+      </button>
+      <!-- עד כאן -->
+
+
+      <button 
+      class="editbutton"  [attr.data-text]="itemId===item.publicationDateId?'שמור שינויים':'ערןך מחיר'"
+      mat-icon-button
+      aria-label="edit price"
+       (click)="itemId===item.publicationDateId?SaveEditPrice(item.publicationDateId,editedPrice):StatementPriceField(item.publicationDateId); $event.stopPropagation() ">
+      <mat-icon>edit</mat-icon>
+    </button>
+   
+   
+    <button
+    class="cancelTransactionbutton"
+    data-text="ביטול עיסקה"
+    mat-icon-button
+    aria-label="cancelTransaction"
+     (click)="CancelTransaction(item.publicationDateId); $event.stopPropagation()">
+    <mat-icon>undo</mat-icon>
+  </button>
+
+    </td>
+  </ng-container>
+
+  <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+  <ng-container matColumnDef="expandedDetail">
+    <td mat-cell *matCellDef="let item" [attr.colspan]="columnsToDisplayWithExpand.length">
+      <div class="example-item-detail" [@detailExpand]="item == expandedItem ? 'expanded' : 'collapsed'">
+        <!-- <app-root [someInput]="item"></app-root> -->
+        <div class="example-item-diagram">
+          <!-- <div class="example-item-position">{{ item.adId }}</div>
+          <div class="example-item-symbol">{{ item.publicationDate }}</div>
+          <div class="example-item-name">{{ item.sizeAndLocation }}</div>
+          <div class="example-item-weight">{{ item.price }}</div> -->
+          <div *ngIf="expandedItem===item"> תוכן המודעה
+          <app-content [myId]="item.adId"></app-content>
+        </div>
+        </div>
+        
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columnsToDisplayWithExpand"></tr>
+  <tr
+    mat-row
+    *matRowDef="let item; columns: columnsToDisplayWithExpand;"
+    class="example-item-row"
+    [class.example-expanded-row]="expandedItem === item"
+    (click)="expandedItem = expandedItem === item ? null : item"
+  ></tr>
+  <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+</table>
+
+ 
+
+
+

@@ -1,0 +1,147 @@
+table {
+    width: 100%;
+    padding:20px;
+  }
+  
+  tr.example-detail-row {
+    height: 0;
+    
+  }
+  
+  tr.example-item-row:not(.example-expanded-row):hover {
+    background: whitesmoke;
+  }
+  
+  tr.example-item-row:not(.example-expanded-row):active {
+    background: #efefef;
+  }
+  
+  .example-item-row td {
+    border-bottom-width: 0;
+  }
+  
+  .example-item-detail {
+    overflow: hidden;
+    display: flex;
+  }
+  
+  .example-item-diagram {
+    min-width: 80px;
+    border: 2px solid rgb(20, 20, 150);
+    padding: 8px;
+    font-weight: lighter;
+    margin: 8px 0;
+    height: 104px;
+  }
+  
+  .example-item-symbol {
+    /* font-weight: bold; */
+    font-size: 10px;
+    line-height: normal;
+  }
+  
+  .example-item-description {
+    padding: 16px;
+  }
+  
+  .example-item-description-attribution {
+    opacity: 0.5;
+  }
+
+/* קשור לעמודות */
+
+
+
+
+.mat-header-cell {
+  display: flex;
+  align-items: center;
+  padding: 0; /* מסיר את כל הרווחים הפנימיים */
+}
+
+.mat-header-cell .mat-sort-header-container {
+  flex: 1;
+}
+
+.mat-header-cell .mat-sort-header-container::after {
+  margin-left: 0; /* מסיר את הרווח בין הכותרת לאייקון המיון */
+}
+
+.mat-header-cell .filter-icon input {
+  margin-left: 2px; /* שנה את הערך כדי להקטין או להגדיל את הרווח, אם יש צורך */
+}
+
+.mat-header-cell, .mat-cell {
+  width: auto !important; /* מבטל כל רוחב קיים */
+  white-space: nowrap; /* מונע שבירת שורה בתאים */
+}
+
+  input{
+    /* margin-left:2px; */
+    /* width:35px; */
+    width:15%;
+     }
+    
+   
+    
+    .material-icons {
+      vertical-align:initial;
+    }
+
+
+  .update_remove_add_button{
+   display: flex;
+   color: rgb(232, 149, 32);
+   align-items: center;
+   position: relative;
+  }
+
+  .editbutton{
+    display: flex;
+    align-items: center;
+    margin-left:2px ;
+    position: relative;
+   }
+  
+   
+  
+   .cancelTransactionbutton{
+    display: flex;
+    color: rgb(232, 149, 32);
+    align-items: center;
+    margin-left:2px ;
+    position: relative;
+   }
+
+
+  
+.update_remove_add_button:after,
+.editbutton::after,
+.cancelTransactionbutton::after {
+  content: attr(data-text); /* הוספת הטקסט מה- data-text */
+  position: absolute;
+  background-color:white;
+  color: rgb(232, 149, 32);
+  font-size: 14px;
+  padding: 4px 4px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none; /* כדי למנוע אינטראקציה עם הטקסט */
+  margin-left: 4px; /* רווח מימין לסימון */
+}
+
+.update_remove_add_button:hover::after,
+.editbutton:hover::after,
+.cancelTransactionbutton:hover::after {
+  opacity:1; /* מציג את הטקסט בעת הריחוף */
+}
+
+
+
+
+
+
+
+

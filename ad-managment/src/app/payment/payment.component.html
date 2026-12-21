@@ -1,0 +1,161 @@
+<div class="close-button">
+<mat-dialog-actions align="end">
+  <button mat-fab mat-dialog-close color="primary" aria-label="exit Button from primary payment button" class="exitButton">
+    <mat-icon>cancel</mat-icon>
+  </button> 
+</mat-dialog-actions>
+</div>
+<h4 mat-dialog-title>
+  בחר אמצעי תשלום
+ </h4>
+  <mat-dialog-content>
+  <mat-dialog-actions>
+  <button mat-button mat-dialog-close (click)="openCreditCardDialog(1)">אשראי </button>
+  <button mat-button mat-dialog-close (click)="openCashDialog(2)" >מזומן</button>
+  <button mat-button mat-dialog-close (click)="openChekDialog(3)">צ'ק</button>
+  <button mat-button mat-dialog-close [disabled] *ngIf="this.data.creditCardBalance>0" (click)="openCustomersCreditDialog(4)">אשראי לקוחות</button>
+</mat-dialog-actions>
+
+<mat-dialog-actions align="center">
+  <div data-text="ניתן לעדכן את סכום החיוב לתשלום חלקי" class="sumInput" >
+  <input  matInput type="number"  [(ngModel)]="sharedPriceForPayment">
+</div>
+<!--  לעדכן בsql -->
+<!-- לאפשר אפשרות תשלום באשראי לקוחות רק אם הסכום שנערך שווה או קטן אם לא אז להציג הודעה שהסכום גדול מהיתרה בדיאלוג הראשי -->
+</mat-dialog-actions>
+
+<!-- <mat-dialog-actions align="center">
+  <span data-text="ניתן לעדכן את סכום החיוב לתשלום חלקי"></span>
+</mat-dialog-actions> -->
+</mat-dialog-content>
+
+<!-- דיאלוג אשראי -->
+ <ng-template #creditCardDialog>
+  <h4 mat-dialog-title >פרטי אשראי</h4>
+  <mat-dialog-content>
+    <form [formGroup]="creditCardForm">
+      <mat-form-field appearance="fill">
+        <mat-label> 4 ספרות אחרונות </mat-label>
+        <input matInput formControlName="endingCardNumber" type="text">
+        <mat-error *ngIf="creditCardForm.get('endingCardNumber')?.hasError('required')&&(creditCardForm.get('endingCardNumber')?.touched)">שדה זה חובה</mat-error>
+        <mat-error *ngIf="creditCardForm.get('endingCardNumber')?.hasError('minlength') || creditCardForm.get('endingCardNumber')?.hasError('maxlength')&&(creditCardForm.get('endingCardNumber')?.touched || creditCardForm.get('endingCardNumber')?.dirty)">סיומת כרטיס לא תקינה</mat-error>
+        <mat-error *ngIf="creditCardForm.get('endingCardNumber')?.hasError('pattern')&&(creditCardForm.get('endingCardNumber')?.touched || creditCardForm.get('endingCardNumber')?.dirty)">צריך להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+     
+      <mat-form-field appearance="fill">
+        <mat-label>תוקף</mat-label>
+        <input matInput formControlName="cvv" type="text">
+        <mat-error *ngIf="creditCardForm.get('cvv')?.hasError('required')&&(creditCardForm.get('cvv')?.touched) ">שדה זה חובה</mat-error>
+        <mat-error *ngIf="creditCardForm.get('cvv')?.hasError('minlength') || creditCardForm.get('cvv')?.hasError('maxlength')&&(creditCardForm.get('cvv')?.touched || creditCardForm.get('cvv')?.dirty)">תוקף לא תקין</mat-error>
+        <mat-error *ngIf="creditCardForm.get('cvv')?.hasError('pattern')&&(creditCardForm.get('cvv')?.touched || creditCardForm.get('endingCardNumber')?.dirty)">צריך להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+    </form>
+    <mat-dialog-actions align="center">
+      <span>סה"כ לתשלום: {{ sharedPriceForPayment }} ש"ח</span>
+    </mat-dialog-actions>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <!-- <button mat-button mat-dialog-close>סגור</button> -->
+    
+    <button mat-button mat-dialog-close>סגור</button>
+    <button mat-button  [disabled]="!creditCardForm.valid"  mat-dialog-close="payment">ביצוע תשלום</button>
+    <button mat-button  (click)="creditCardForm.reset()" >נקה טופס</button>
+  </mat-dialog-actions>
+    <input class="hiddensumInput" matInput type="number" [(ngModel)]="sharedPriceForPayment">
+    
+</ng-template> 
+
+<!-- דיאלוג צ'ק -->
+<ng-template #chekDialog>
+  <h4 mat-dialog-title >תשלום בצ'ק </h4>
+  <mat-dialog-content>  
+    <form [formGroup]="chekForm">
+      <mat-form-field appearance="fill">
+        <mat-label>מספר בנק</mat-label>
+        <input matInput formControlName="bankNumber" type="text">
+        <mat-error *ngIf="chekForm.get('bankNumber')?.hasError('required')&&(chekForm.get('bankNumber')?.touched)">שדה זה חובה</mat-error>
+        <mat-error *ngIf="chekForm.get('bankNumber')?.hasError('minlength') || chekForm.get('bankNumber')?.hasError('maxlength')&&(chekForm.get('bankNumber')?.touched || chekForm.get('bankNumber')?.dirty)">מספר בנק לא תקין</mat-error>
+        <mat-error *ngIf="chekForm.get('bankNumber')?.hasError('pattern')&&(chekForm.get('bankNumber')?.touched || chekForm.get('bankNumber')?.dirty)">צריך להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+     
+      <mat-form-field appearance="fill">
+        <mat-label>מספר סניף</mat-label>
+        <input matInput formControlName="branchNumber" type="text">
+        <mat-error *ngIf="chekForm.get('branchNumber')?.hasError('required')&&(chekForm.get('branchNumber')?.touched)">שדה זה חובה</mat-error>
+        <mat-error *ngIf="chekForm.get('branchNumber')?.hasError('minlength') || chekForm.get('branchNumber')?.hasError('maxlength')&&(chekForm.get('branchNumber')?.touched || chekForm.get('branchNumber')?.dirty)">מספר סניף לא תקין</mat-error>
+        <mat-error *ngIf="chekForm.get('branchNumber')?.hasError('pattern')&&(chekForm.get('branchNumber')?.touched || chekForm.get('branchNumber')?.dirty)"> צריך להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="fill">
+        <mat-label>מספר חשבון</mat-label>
+        <input matInput formControlName="accountNumber" type="text">
+        <mat-error *ngIf="chekForm.get('accountNumber')?.hasError('required')&&(chekForm.get('accountNumber')?.touched) ">שדה זה חובה</mat-error>
+        <mat-error *ngIf="chekForm.get('accountNumber')?.hasError('minlength') || chekForm.get('accountNumber')?.hasError('maxlength')&&(chekForm.get('accountNumber')?.touched || chekForm.get('accountNumber')?.dirty)">מספר חשבון לא תקין</mat-error>
+        <mat-error *ngIf="chekForm.get('accountNumber')?.hasError('pattern')&&(chekForm.get('accountNumber')?.touched || chekForm.get('accountNumber')?.dirty)"> צריך להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="fill">
+        <mat-label>מספר צ'ק</mat-label>
+        <input matInput formControlName="chekNumber" type="text">
+        <mat-error *ngIf="chekForm.get('chekNumber')?.hasError('required')&&(chekForm.get('chekNumber')?.touched) ">שדה זה חובה</mat-error>
+        <mat-error *ngIf="chekForm.get('chekNumber')?.hasError('minlength') || chekForm.get('chekNumber')?.hasError('maxlength')&&(chekForm.get('chekNumber')?.touched || chekForm.get('chekNumber')?.dirty)">מספר צ'ק לא תקין</mat-error>
+        <mat-error *ngIf="chekForm.get('chekNumber')?.hasError('pattern')&&(chekForm.get('chekNumber')?.touched || chekForm.get('chekNumber')?.dirty)"> צריך להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+
+    </form>
+
+    <mat-dialog-actions align="center">
+      <span>סה"כ לתשלום: {{ sharedPriceForPayment }} ש"ח</span>
+    </mat-dialog-actions>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>סגור</button>
+    <button mat-button [disabled]="!chekForm.valid" mat-dialog-close="payment">ביצוע תשלום</button>
+    <button mat-button  (click)="chekForm.reset()" >נקה טופס</button>
+  </mat-dialog-actions>
+  <input class="hiddensumInput" matInput type="number" [(ngModel)]="sharedPriceForPayment">
+</ng-template> 
+
+
+<ng-template #cashDialog>
+  <h4 mat-dialog-title>תשלום במזומן</h4>
+
+  <mat-dialog-actions align="center">
+    <span>סה"כ לתשלום: {{ sharedPriceForPayment }} ש"ח</span>
+  </mat-dialog-actions>
+
+  <mat-dialog-content>
+    <button mat-button mat-dialog-close>סגור</button>
+    <button mat-button  mat-dialog-close="payment">ביצוע תשלום</button>
+    <input class="hiddensumInput" matInput type="number" [(ngModel)]="sharedPriceForPayment">
+  </mat-dialog-content>
+</ng-template>
+
+
+<ng-template #customersCreditDialog>
+  <h4 mat-dialog-title>תשלום באשראי לקוחות</h4>
+
+  <mat-dialog-actions align="center">
+    <span>סה"כ לתשלום: {{ sharedPriceForPayment }} ש"ח</span>
+  </mat-dialog-actions>
+
+  <mat-dialog-content>
+    <span *ngIf="this.showCCCMessage" class="CCCMessage">
+      הסכום לתשלום גבוה מיתרת אשראי הלקוחות, יתבצע תשלום חלקי
+      </span>
+      <br>
+    <button mat-button mat-dialog-close>סגור</button>
+    <button mat-button  mat-dialog-close="payment">ביצוע תשלום</button>
+    <input class="hiddensumInput" matInput type="number" [(ngModel)]="sharedPriceForPayment">
+  </mat-dialog-content>
+</ng-template>
+
+
+
+

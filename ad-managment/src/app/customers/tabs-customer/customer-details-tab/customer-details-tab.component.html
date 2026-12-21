@@ -1,0 +1,23 @@
+<table class="customer-detiles">
+    <tr>
+      <th><strong>שם לקוח:</strong></th>
+      <th><strong>סוג לקוח:</strong></th>
+      <th><strong>זיהוי:</strong></th>
+      <th><strong>רחוב:</strong></th>
+      <th><strong>עיר:</strong></th>
+      <th><strong>מספר בית:</strong></th>
+      <th><strong>פרטי חשבונית:</strong></th>
+      <th><strong>פרטי יצירת קשר:</strong></th>
+    </tr>
+    <tr *ngFor="let i of CUSTOMER_DETAILES_DATA_ARRAY">
+        <td>{{i.customerName}}</td>
+        <td>{{i.customerType}}</td>
+        <td>{{i.identification}}</td>
+        <td>{{i.street}}</td>
+        <td>{{i.city}}</td>
+        <td>{{i.houseNumber}}</td>
+        <td>{{i.detilesInvoice}}</td>
+        <td>{{i.contactDetails}}</td>
+    </tr>
+  </table>
+ 

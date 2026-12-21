@@ -1,0 +1,32 @@
+
+<div>
+<nav class="navbar navbar-expand-lg navbar-light bg-light" aria-label="Tenth navbar example">
+  <div class="container-fluid" style="background-color:#f4f6ff">
+    <img src="assets/theLogo.png" class="logo" title="זה אנחנו">
+    <span class="thisspan">Advertising by maN</span>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample08" aria-controls="navbarsExample08" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-md-center" id="navbarsExample08">
+      <ul class="navbar-nav">
+        <li class="nav-item" >
+          <a class="nav-link" aria-current="page" href="#"
+          [routerLink]="['tableCharge']">  חיובים
+          <mat-icon  class = "example-tab-icon" > monetization_on </mat-icon></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" [routerLink]="['collection']"> גבייה
+            <mat-icon  class = "example-tab-icon" > account_balance </mat-icon >
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#" [routerLink]="['customers']" > לקוחות
+          <mat-icon  class = "example-tab-icon" > group </mat-icon ></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div>
+<router-outlet></router-outlet>

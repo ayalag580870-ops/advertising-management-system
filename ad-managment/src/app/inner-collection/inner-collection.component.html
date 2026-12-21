@@ -1,0 +1,18 @@
+<table class="detiles-collection">
+    <tr>
+      <th> <strong>תאריך פרסום: </strong>> </th>
+      <th> <strong>תאריך חיוב: </strong>> </th>
+      <th> <strong>קוד מודעה: </strong>> </th>
+      <th> <strong>גודל ומיקום: </strong>> </th>
+      <th> <strong>מחיר: </strong>> </th>
+      <th> <strong>יתרה לתשלום: </strong>> </th>
+    </tr>
+    <tr *ngFor="let i of DETAILES_COLLECTION_DATA_ARRAY">
+      <td>{{i.publicationDate| date: 'dd/MM/yyyy'}}</td>
+      <td>{{i.billingDate| date: 'dd/MM/yyyy'}}</td>
+      <td>{{i.adId}}</td>
+      <td>{{i.sizeAndLocation}}</td>
+      <td>{{i.price}}</td>
+      <td>{{i.balancePayment}}</td>
+    </tr>
+  </table>

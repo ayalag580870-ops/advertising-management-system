@@ -1,0 +1,50 @@
+
+  
+  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center">
+    <mat-tab label="פרטי לקוח"><app-customer-details-tab [customerId]="customerId"></app-customer-details-tab></mat-tab>
+    <mat-tab label="חיובים"> <table class="tab-detiles">
+      <tr>
+        <th><strong>קוד מודעה:</strong></th>
+        <th><strong>תאריך חיוב:</strong></th>
+        <th><strong>גודל:</strong></th>
+        <th><strong>מיקום:</strong></th>
+        <th><strong>מחיר:</strong></th>
+        <th><strong>סטטוס:</strong></th>
+      </tr>
+      <tr *ngFor="let i of CUSTOMER_CHARGES_DATA_ARRAY">
+          <td>{{i.adId}}</td>
+          <td>{{i.billingDate| date: 'dd/mm/yyyy'}}</td>
+          <td>{{i.size}}</td>
+          <td>{{i.location}}</td>
+          <td>{{i.price}}</td>
+          <td>{{i.status}}</td>
+      </tr>
+    </table>      
+
+    </mat-tab>
+    <mat-tab label="תשלומים">
+      <table class="tab-detiles">
+        <tr>
+          <th><strong>תאריך:</strong></th>
+          <th><strong>משתמש:</strong></th>
+          <th><strong>סוג גביה:</strong></th>
+          <th><strong>סכום:</strong></th>
+          <th><strong>פרטים:</strong></th>
+        </tr>
+        <tr *ngFor="let i of CUSTOMER_PAYMENTS_DATA_ARRAY">
+            <td>{{i.date| date: 'dd/mm/yyyy'}}</td>
+            <td>{{i.userName}}</td>
+            <td>{{i.type_of_collection}}</td>
+            <td>{{i.sum}}</td>
+            <td>{{i.detiles}}</td>
+        </tr>
+      </table>      
+    </mat-tab>
+  </mat-tab-group>
+  
+  
+  
+  
+
+   
+ 

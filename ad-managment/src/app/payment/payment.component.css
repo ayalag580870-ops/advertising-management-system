@@ -1,0 +1,80 @@
+
+
+#mat-mdc-dialog-title-0,
+#mat-mdc-dialog-title-1,
+#mat-mdc-dialog-title-2,
+#mat-mdc-dialog-title-3
+ {
+    font-weight: bolder;
+    color: rgb(232, 149, 32);
+    text-align: center;
+    font-family: 'Arial';
+}
+
+/* .clear-form-button {
+    margin-left: auto; /* דוחף את הכפתור לצד שמאל */
+  /* } 
+  
+  /* mat-dialog-actions {
+    display: flex; /* מבטיח שהפעולות יהיו בקו אחד */
+  /* }
+  
+
+
+/* קשור לכפתור יציאה */
+.close-button{
+    position: relative;
+    overflow: visible;
+}
+
+.exitButton{
+display: flex;
+justify-content: center;
+width: 60px;
+position: absolute;
+ /* מעלה את הכפתור מעל גבולות הדיאלוג */
+margin-top:10px ;
+left: 10px;
+z-index:1000 ;
+}
+/* קשור לכפתור יציאה */
+
+.sumInput{
+  position: relative;
+  display: inline-block;
+}
+
+.sumInput::after{
+  width:50px;
+  content: attr(data-text); /* הוספת הטקסט מה- data-text */
+  position: absolute;
+  background-color:white;
+  color: rgb(232, 149, 32);
+  font-size: 14px;
+  padding: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  top: -30px; /* כדי להציב את התוכן ממעל לקלט */
+  left: 0;
+  transform: translateX(-50%);
+  pointer-events: none; /* כדי למנוע אינטראקציה עם הטקסט */ 
+  bottom: 100%; /* ממקם את התוכן המרחף מעל ה-input */
+  margin-bottom: 5px; /* רווח בין התוכן המרחף ל-input */
+}
+     
+
+
+.sumInput:hover::after
+ {
+  opacity:1; /* מציג את הטקסט בעת הריחוף */
+}
+
+.hiddensumInput{
+  display:none;
+}
+
+.CCCMessage{
+  color: rgb(232, 149, 32);
+font: status-bar;
+}

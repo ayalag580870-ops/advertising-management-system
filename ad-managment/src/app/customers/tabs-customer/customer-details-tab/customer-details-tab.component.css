@@ -1,0 +1,27 @@
+table {
+    width: 100%;
+    padding: 20px;
+  }
+  
+.customer-detiles {
+    width: 100%;
+    border-collapse: collapse; /* מבטלת את הרווח בין גבולות התאים */
+  }
+  
+  .customer-detiles th, .customer-detiles td {
+    padding: 15px; /* מגדיר רווח בתוך התאים */
+    text-align: center;
+  }
+  
+  .customer-detiles th {
+    background-color: white; /* רקע לכותרות */
+  }
+  
+  .customer-detiles td {
+    padding-left: 50px; /* רווח בין העמודות */
+  }
+  /* הדגשה חזקה יותר */
+  strong {
+    font-weight: bold; /* מחזק את ההדגשה */
+    color: rgb(232, 149, 32); /* משנה את הצבע להדגשה חזקה יותר */
+  }

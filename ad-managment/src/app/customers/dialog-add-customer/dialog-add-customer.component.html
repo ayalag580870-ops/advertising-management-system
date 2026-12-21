@@ -1,0 +1,218 @@
+<mat-dialog-content>
+  <h4 mat-dialog-title>לקוח חדש</h4>
+  <form [formGroup]="cutomersForm">
+
+    <div class="centering">
+
+      <mat-form-field appearance="fill">
+        <mat-label> שם מלא </mat-label>
+        <input matInput formControlName="customerName" type="text">
+        <mat-error
+          *ngIf="cutomersForm.get('customerName')?.hasError('required')&&(cutomersForm.get('customerName')?.touched)">שדה
+          זה חובה</mat-error>
+        <mat-error
+          *ngIf="cutomersForm.get('customerName')?.hasError('pattern')&&(cutomersForm.get('customerName')?.touched || cutomersForm.get('customerName')?.dirty)">צריך
+          להכיל אותיות בלבד</mat-error>
+      </mat-form-field>
+
+
+      <mat-radio-group formControlName="customerType" (change)="onCustomerTypeChange($event)">
+        <mat-radio-button value="פרטי">פרטי</mat-radio-button>
+        <mat-radio-button value="חברה">חברה</mat-radio-button>
+        <mat-error *ngIf="cutomersForm.get('customerType')?.hasError('required')">חובה לבחור סוג לקוח</mat-error>
+      </mat-radio-group>
+
+      <mat-radio-group [value]="selectedCustomerType">
+        <mat-radio-button value="1" [disabled]="true">תז</mat-radio-button>
+        <mat-radio-button value="2" [disabled]="true">חפ</mat-radio-button>
+      </mat-radio-group>
+
+      <mat-form-field appearance="fill">
+        <mat-label> זיהוי </mat-label>
+        <input matInput formControlName="identification" type="text">
+        <mat-error
+          *ngIf="cutomersForm.get('identification')?.hasError('required')&&(cutomersForm.get('identification')?.touched)">שדה
+          זה חובה</mat-error>
+        <mat-error
+          *ngIf="cutomersForm.get('identification')?.hasError('maxlength')||cutomersForm.get('identification')?.hasError('minlength')&&(cutomersForm.get('identification')?.touched || cutomersForm.get('identification')?.dirty)">
+          אמצעי מזהה לא תקין</mat-error>
+        <mat-error
+          *ngIf="cutomersForm.get('identification')?.hasError('pattern')&&(cutomersForm.get('identification')?.touched || cutomersForm.get('identification')?.dirty)">צריך
+          להכיל ספרות בלבד</mat-error>
+      </mat-form-field>
+      <br>
+
+      <div class="input">
+        <mat-form-field appearance="fill">
+          <mat-label>עיר</mat-label>
+          <input type="text" placeholder="Pick one" aria-label="city" matInput formControlName="city"
+            [matAutocomplete]="autoCity" (blur)="onCityBlur()" (change)="onCityChange()"
+            (optionSelected)="onCitySelected($event)">
+          <mat-error *ngIf="cutomersForm.get('city')?.hasError('required')&&(cutomersForm.get('city')?.touched)">שדה זה
+            חובה</mat-error>
+
+          <mat-error *ngIf="cutomersForm.get('city')?.hasError('cityError')">עיר לא תקינה</mat-error>
+          <mat-autocomplete autoActiveFirstOption #autoCity="matAutocomplete">
+            <mat-option *ngFor="let option of filteredCityOptions | async" [value]="option">
+              {{option}}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+    </div>
+    <br>
+    <div class="centering">
+      <div>
+        <mat-form-field appearance="fill">
+          <mat-label>הזן רחוב לאחר עיר</mat-label>
+          <input type="text" placeholder="Pick one" aria-label="street" matInput formControlName="street"
+            [matAutocomplete]="autoStreet">
+          <mat-error *ngIf="cutomersForm.get('street')?.hasError('required')&&(cutomersForm.get('street')?.touched)">שדה
+            זה חובה</mat-error>
+
+          <mat-error *ngIf="cutomersForm.get('street')?.hasError('streetError')">רחוב לא תקין</mat-error>
+          <mat-autocomplete autoActiveFirstOption #autoStreet="matAutocomplete">
+            <mat-option *ngFor="let option of filteredStreetOptions | async" [value]="option">
+              {{option}}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="fill">
+          <mat-label> מספר בית </mat-label>
+          <input matInput formControlName="houseNumber" type="number">
+          <mat-error
+            *ngIf="cutomersForm.get('houseNumber')?.hasError('required')&&(cutomersForm.get('houseNumber')?.touched)">שדה
+            זה חובה</mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <h4 mat-dialog-title>בחר אמצעי קשר</h4>
+
+
+    <div formArrayName="meansOfCommunicationArray">
+      <div *ngFor="let communication of MeansOfCommunicationArray.controls; let i=index" [formGroupName]="i">
+
+        <div class="centering">
+
+
+
+          <div>
+            <mat-form-field appearance="fill">
+              <mat-label>בחר אמצעי קשר</mat-label>
+              <mat-select requierd formControlName="selectMean">
+
+                <mat-option *ngFor="let t of types" value="{{t.key}}"> {{t.value}} </mat-option>
+              
+              </mat-select>
+
+            </mat-form-field>
+          </div>
+
+
+
+
+          <div>
+            <mat-form-field appearance="fill">
+
+              <mat-label>פרטים</mat-label>
+              <input matInput formControlName="details">
+
+            </mat-form-field>
+          </div>
+
+          <div>
+            <!-- <mat-radio-group formControlName="main">
+      <mat-radio-button value="0" [disabled]="true">לא</mat-radio-button>
+      <mat-radio-button value="1" [disabled]="true">כן</mat-radio-button>
+    </mat-radio-group> -->
+
+            <mat-radio-group formControlName="main">
+              <mat-radio-button value="0" [disabled]="true">לא</mat-radio-button>
+              <mat-radio-button value="1" [disabled]="true">כן</mat-radio-button>
+            </mat-radio-group>
+          </div>
+
+
+
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- <mat-dialog-actions align="center">
+<button mat-raised-button color = "warn" (click)="removeCommunication(i)" *ngIf="i>0">הסר
+ <mat-icon > delete </mat-icon >
+</button>
+</mat-dialog-actions> -->
+
+
+    <mat-dialog-actions align="center">
+      <button type="button" (click)="addCommunication()" [disabled]="this.counter==3">הוספת אמצעי קשר</button>
+    </mat-dialog-actions>
+
+
+
+    <h4 mat-dialog-title>הזן פרטים לשליחת חשבונית</h4>
+
+    <mat-dialog-actions align="center">
+      <div class="centering">
+        <div class="input">
+          <mat-form-field appearance="fill">
+            <mat-label>שם</mat-label>
+            <input matInput formControlName="nameForInvoice" type="text">
+            <mat-error
+              *ngIf="cutomersForm.get('nameForInvoice')?.hasError('required')&&(cutomersForm.get('nameForInvoice')?.touched)">שדה
+              זה חובה</mat-error>
+          </mat-form-field>
+        </div>
+
+
+        <div style="display: flex; flex-wrap: wrap;">
+          <div class="input">
+            <mat-form-field appearance="fill">
+              <mat-label>עיר</mat-label>
+              <input matInput formControlName="cityForInvoice" type="text">
+              <mat-error
+                *ngIf="cutomersForm.get('cityForInvoice')?.hasError('required')&&(cutomersForm.get('cityForInvoice')?.touched)">שדה
+                זה חובה</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="input">
+            <mat-form-field appearance="fill">
+              <mat-label>רחוב</mat-label>
+              <input matInput formControlName="streetForInvoice" type="text">
+              <mat-error
+                *ngIf="cutomersForm.get('streetForInvoice')?.hasError('required')&&(cutomersForm.get('streetForInvoice')?.touched)">שדה
+                זה חובה</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="input">
+            <mat-form-field appearance="fill">
+              <mat-label> מספר בית </mat-label>
+              <input matInput formControlName="houseNumberForInvoice" type="text">
+              <mat-error
+                *ngIf="cutomersForm.get('houseNumberForInvoice')?.hasError('required')&&(cutomersForm.get('houseNumberForInvoice')?.touched)">שדה
+                זה חובה</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+      </div>
+    </mat-dialog-actions>
+  </form>
+
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>סגור</button>
+    <button mat-button [disabled]="!cutomersForm.valid||cutomersForm.pristine" mat-dialog-close="addCustomer"
+      (click)="addNewCustomer()">אשר הוספת לקוח</button>
+    <button mat-button (click)="resetForm()">נקה טופס</button>
+  </mat-dialog-actions>
+
+
+</mat-dialog-content>

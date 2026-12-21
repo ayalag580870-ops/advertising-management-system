@@ -1,0 +1,82 @@
+table {
+    width: 100%;
+    padding: 20px;
+  }
+  
+  tr.example-detail-row {
+    height: 0;
+  }
+  
+  tr.example-collectionForCustomer-row:not(.example-expanded-row):hover {
+    background: whitesmoke;
+  }
+  
+  tr.example-collectionForCustomer-row:not(.example-expanded-row):active {
+    background: #efefef;
+  }
+  
+  .example-collectionForCustomer-row td {
+    border-bottom-width: 0;
+  }
+  
+  .example-collectionForCustomer-diagram {
+    min-width: 80px;
+    border: 2px solid black;
+    padding: 8px;
+    font-weight: lighter;
+    margin: 8px 0;
+    height: 104px;
+  }
+  
+  .example-collectionForCustomer-symbol {
+    font-weight: bold;
+    font-size: 40px;
+    line-height: normal;
+  }
+  
+  
+.example-item-description {
+    padding: 16px;
+  }
+
+  
+  .example-collectionForCustomer-description-attribution {
+    opacity: 0.5;
+  }
+
+
+
+  .addbutton{
+    
+    display: flex;
+    color: rgb(232, 149, 32);
+    align-items: center;
+
+   }
+   
+ 
+ .button-text {
+   color: rgb(232, 149, 32);
+   margin-left: 12px;
+   font-size:14px;
+ }
+
+ .addbutton::after {
+  content: attr(data-text); /* הוספת הטקסט מה- data-text */
+  position: absolute;
+  background-color:white;
+  color: rgb(232, 149, 32);
+  font-size: 14px;
+  padding: 4px 4px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none; /* כדי למנוע אינטראקציה עם הטקסט */
+  margin-left: 4px; /* רווח מימין לסימון */
+}
+
+.addbutton:hover::after {
+  opacity:1; /* מציג את הטקסט בעת הריחוף */
+}
+
